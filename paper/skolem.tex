@@ -1,0 +1,204 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\rk}{\operatorname{rk}_{\Q}}
+\newcommand{\trdeg}{\operatorname{trdeg}_{\Q}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{The bounded continuous Skolem problem and other Schanuel-conditional decision problems, conditional on the December 2026 unrefereed claimed proof of Schanuel's conjecture}
+\author{Anonymous}
+\date{22 December 2026 {\small\(\cdot\) doi:\,\href{https://doi.org/10.5281/zenodo.25548129}{10.5281/zenodo.25548129} \(\cdot\) version 0.1.0-candidate}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Chonev, Ouaknine and Worrell (COW) proved in 2016 that the Bounded Continuous Skolem Problem is decidable if Schanuel's conjecture holds. The problem asks whether a solution of a linear differential equation with real algebraic coefficients and initial values has a zero in a given bounded interval. On 11 December 2026 the OpenAI mathematics release (family~382) posted a claimed proof of Schanuel's conjecture over $\C$ for every number of arguments. That proof has not been refereed. We check, hypothesis by hypothesis, that it supplies exactly the input COW's decision procedure uses. If the claimed proof is correct, the bounded problem is decidable outright. So is the unbounded problem on $[c,\infty)$, $c\in\Q_{\ge0}$, whenever the frequencies span a rational space of dimension at most one, or of dimension two with simple characteristic roots. We also tabulate, theorem by theorem, further published decidability results in probabilistic and quantitative verification that were stated subject to Schanuel's conjecture. They fall into three tiers according to how they use the conjecture: directly; through the Macintyre--Wilkie theorem for the real exponential field; or through the decidability of the real exponential field with restricted sine and cosine, which is an additional, unpublished input. Nothing here is new mathematics beyond the bookkeeping and two small repairs. The results belong to their authors and to the authors of the Schanuel proof.
+\end{abstract}
+
+\section{Status and dependency statement}
+
+Every theorem below has the form ``\emph{if} Theorem~\ref{thm:oai} (OAI-S) is correct, \emph{then} \dots''. We claim nothing beyond this implication, and no priority.
+
+\begin{theorem}[OAI-S {\cite[Thm.~1.1]{oais}}]\label{thm:oai}
+For every $m$ and every $z=(z_1,\dots,z_m)\in\C^m$,
+\[
+\trdeg \Q(z_1,\dots,z_m,e^{z_1},\dots,e^{z_m})\ \ge\ \rk z,
+\]
+where $\rk z$ is the dimension of the $\Q$-span of $z_1,\dots,z_m$.
+\end{theorem}
+
+\paragraph{What we checked about the input.} We read the statement, the introduction and all stated applications of \cite{oais}, and the Lean scope page of family~382. The paper was added to the repository in commit \texttt{2c4c41bc28c6} (12 December 2026); the copy we read (git blob \texttt{fa235ab4}) is unchanged at commit \texttt{25d68c071b48} (20 December 2026). The release states the result in Lean as \texttt{OAI.NumberTheory.Transcendence.schanuel}: for $z:\mathrm{Fin}\,n\to\C$ with \texttt{LinearIndependent} $\Q$ $z$, $n\le\trdeg$ of $\Q$ adjoined the ranges of $z$ and $\exp\circ z$. That is Schanuel's conjecture in the form used by every paper below. The downloaded comparator file contains the theorem statement with \texttt{sorry}; it is not itself a proof artifact.
+
+\paragraph{What we did not check.} We did not check the proof in \cite{oais} or the papers it builds on. We did not build or kernel-check any Lean development; third parties report builds, and we did not verify those reports. We read the proofs in \cite{cow} (Section~\ref{sec:bounded}). For the results in Section~\ref{sec:group} we read the abstract, the cited theorem statements and every passage that mentions Schanuel's conjecture, but not the proofs. The release itself states only one decidability consequence: the real exponential field \cite[Cor.~1.4]{oais}. It does not mention Skolem problems, exponential polynomials or verification.
+
+\section{The Bounded Continuous Skolem Problem}\label{sec:bounded}
+
+\paragraph{The problem \cite{bell,cow}.} An instance consists of an interval $I\subseteq\R_{\ge 0}$ with rational endpoints, a differential equation $f^{(n)}+a_{n-1}f^{(n-1)}+\dots+a_0f=0$ with real algebraic $a_j$, and real algebraic initial values $f(0),\dots,f^{(n-1)}(0)$. The question is whether the solution $f$ has a zero in $I$. The \emph{bounded} problem restricts to bounded $I$; Bell, Delvenne, Jungers and Blondel listed it as \cite[Open Problem~17]{bell}. Equivalently \cite[Thm.~7]{bell} (cited as Thm.~6 in \cite{cow}), $f(t)=\sum_j P_j(t)e^{\lambda_j t}$ is a real exponential polynomial with algebraic $\lambda_j$ and algebraic coefficients; equivalently again, one asks whether the flow of $x'=Ax$ with algebraic data meets a hyperplane within a bounded time window.
+
+\begin{theorem}\label{thm:bounded}
+If Theorem~\ref{thm:oai} holds, the Bounded Continuous Skolem Problem is decidable.
+\end{theorem}
+
+\begin{proof}
+This is \cite[Thm.~7]{cow} with its hypothesis discharged, together with the endpoint repair of Remark~\ref{rem:checks}(b). Schanuel's conjecture enters the proof of \cite[Thm.~7]{cow} only through \cite[Prop.~5]{cow}. Let $\{a_1,\dots,a_r\}$ and $\{b_1,\dots,b_s\}$ be $\Q$-linearly independent sets of real algebraic numbers and $t\in\R\setminus\{0\}$. Prop.~5 needs
+\begin{equation}\label{eq:need}
+\trdeg F\ \ge\ r+s,\qquad F:=\Q(a_1t,\dots,a_rt,\,ib_1t,\dots,ib_st,\,e^{a_1t},\dots,e^{a_rt},e^{ib_1t},\dots,e^{ib_st}).
+\end{equation}
+Put $z=(a_1t,\dots,a_rt,ib_1t,\dots,ib_st)$. If $\sum q_ja_jt+i\sum p_kb_kt=0$ with rational $q_j,p_k$, the real and imaginary parts give $t\sum q_ja_j=0=t\sum p_kb_k$. Since $t\neq0$ and each family is independent, all coefficients vanish. Hence $\rk z=r+s$, and Theorem~\ref{thm:oai} gives \eqref{eq:need}. No algebraicity of $t$ is needed; the algebraicity of the $a_j,b_k$ is used only in Remark~\ref{rem:checks}(a).
+
+The other ingredients of \cite[Thm.~7]{cow} are unconditional: the Lindemann--Weierstrass theorem; computable factorisation in Laurent polynomial rings over number fields \cite{lenstra}; and the Lipschitz sampling procedure of \cite[\S2.1]{cow}.
+\end{proof}
+
+\begin{remark}[Two repairs to the proof in \cite{cow}]\label{rem:checks}
+(a) \emph{The dimension step of \cite[Prop.~5]{cow}.} COW first multiply $P$ and $Q$ by Laurent monomials so that they lie in the polynomial ring $A=K[x,y_1,\dots,y_r,z_1,\dots,z_s]$, and then divide by their greatest common divisor in $A$, which is a monomial (they are coprime in the Laurent ring) and does not vanish at the point in question. So we may take $P,Q\in A$ coprime with a common zero $S=(t,e^{a_1t},\dots,e^{ib_st})\in\C^N$, $N=r+s+1$, and the coefficient field $K\subseteq\Qbar$.
+
+Assume first that $r+s>0$. Every component of the hypersurface $V(P)$ has dimension $N-1$, and $Q$ vanishes identically on none of them, so $V(P,Q)$ has dimension at most $N-2$. The point $S$ of this $\Qbar$-variety satisfies $\trdeg\Q(S)\le N-2=r+s-1$. Let $E=F\cdot\Q(S)$ be the compositum with the field $F$ of \eqref{eq:need}. Since the $a_j,b_k$ are algebraic, $E/\Q(S)$ is algebraic. Conversely, choosing any nonzero $a_j$ or $b_k$ shows that $t$ is algebraic over $F$, so $E/F$ is algebraic. Hence $\trdeg F=\trdeg\Q(S)\le r+s-1$, contradicting \eqref{eq:need}.
+
+If $r=s=0$, after the monomial reduction the assertion is simply that two coprime univariate polynomials in $x$ cannot share a zero.
+
+(b) \emph{Endpoints and algebraic zeros.} The proof of \cite[Thm.~7]{cow} states that any zero of $f$ is transcendental. That is false as stated: polynomial prefactors can have algebraic zeros ($f(t)=t-c$ is the elementary example). Bell et al.\ state the exception explicitly \cite[Thm.~9]{bell} (cited as Thm.~8 in \cite{cow}): all zeros are transcendental \emph{unless} the polynomials $P_j(t)$ share a common positive real root. The algorithm survives with the following repair:
+\begin{itemize}
+\item first test whether the solution is identically zero, from its algebraic initial data (this test is needed even when $0\notin I$);
+\item evaluate $f$ exactly at every rational endpoint of $I$ that belongs to $I$;
+\item compute exactly the algebraic common zeros of the coefficient polynomials $P_j$ in $I$; after removing their polynomial gcd, Lindemann--Weierstrass shows that no algebraic zero remains;
+\item apply Proposition~5 and the factor-wise procedures of \cite[Thm.~7]{cow} only where $t\neq0$.
+\end{itemize}
+\end{remark}
+
+\begin{remark}[The logic route, and why the direct route matters]\label{rem:logic}
+COW note that Theorem~\ref{thm:bounded} also follows immediately from the decidability, under complex Schanuel, of $(\R,<,+,\cdot,\exp,\sin\restriction_{[0,2\pi]},\cos\restriction_{[0,2\pi]})$. That theorem is an unpublished result of Macintyre and Wilkie, mentioned in \cite[Thm.~3.1(4)]{mac16}; the 2025 survey \cite[\S3.2 and \S6]{survey} confirms that its proof is unpublished. Goel independently claims, using additional unrefereed period and precision machinery and cited inputs, decidability of a larger expansion containing $\R_{\exp}$ with restricted sine and cosine \cite[Thm.~1.7(1)]{goel}. Theorem~\ref{thm:bounded} is therefore a specialisation of that claim, although Goel does not state it. The direct route of \cite{cow} needs only Theorem~\ref{thm:oai}. It does not need the unpublished theorem or the machinery of \cite{goel}.
+\end{remark}
+
+\begin{theorem}\label{thm:unbounded}
+Assume Theorem~\ref{thm:oai}. Write the instance as\[f(t)=\sum_j e^{r_jt}\bigl(P_{1,j}(t)\cos\omega_jt+P_{2,j}(t)\sin\omega_jt\bigr).\]The Continuous Skolem Problem on $[c,\infty)$, for $c\in\Q_{\ge0}$, is decidable when either
+\begin{enumerate}
+\item[(i)] the frequencies $\omega_j$ span a $\Q$-vector space of dimension at most one; or
+\item[(ii)] they span a space of dimension two and all characteristic roots are simple.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In case (i), clearing the denominators of the finitely many rational ratios makes all $\omega_j$ integer multiples of one real algebraic $b$, which is the hypothesis of \cite[Thm.~17]{cow}. That theorem decides unconditionally whether the zero set $Z$ of $f$ in $\R_{\ge0}$ is bounded, and if so computes an integer $T$ with $Z\subseteq[0,T]$. In case (ii), \cite[Thm.~10]{cow} does the same; it uses Baker's theorem and cell decomposition, and its constant trigonometric coefficients are equivalent to simple characteristic roots. If $Z$ is unbounded, the answer is yes. Otherwise $f$ has a zero in $[c,\infty)$ if and only if it has one in $[c,\max(c,T)]$, which Theorem~\ref{thm:bounded} decides.
+\end{proof}
+
+The general unbounded problem stays open. Decidability with two independent frequencies would compute the Diophantine-approximation type of every real algebraic number \cite[Thm.~14]{cow}, and Schanuel's conjecture says nothing about that.
+
+\section{Further Schanuel-conditional decision results}\label{sec:group}
+
+Table~\ref{tab:group} lists, at the level of individual theorems, published decidability results stated subject to Schanuel's conjecture. For each we record the form of the conjecture the authors state and the route by which they declare they use it. All use the complex conjecture or its real case, and Theorem~\ref{thm:oai} contains both. The routes fall into three tiers.
+\begin{description}
+\item[Tier I (direct).] The paper applies Schanuel's conjecture itself, usually through \cite[Prop.~5]{cow} or root isolation of exponential polynomials. Theorem~\ref{thm:oai} discharges the hypothesis.
+\item[Tier R (real exponential field).] The paper uses the Macintyre--Wilkie theorem \cite{mw96}, which is published: real Schanuel implies that $\mathrm{Th}(\R,<,+,\cdot,\exp)$ is decidable. OAI-S also derives this decidability \cite[Cor.~1.4]{oais}, via Berarducci--Gallinaro. Theorem~\ref{thm:oai} discharges the hypothesis.
+\item[Tier T (restricted trigonometry).] The paper uses the decidability, under complex Schanuel, of $\R_{\exp}$ expanded by $\sin$ and $\cos$ restricted to a bounded interval. This rests on the unpublished extension by Macintyre and Wilkie; the papers cite it via \cite{mac08,mac16}. We have not read a proof. These results become unconditional only modulo this further input, or modulo the unrefereed \cite[Thm.~1.7]{goel}.
+\end{description}
+
+\begin{theorem}\label{thm:group}
+Assume Theorem~\ref{thm:oai}. The decision problems in Table~\ref{tab:group} marked Tier I or Tier R are decidable. Those marked Tier T are decidable provided that $\mathrm{Th}(\R,<,+,\cdot,\exp,\sin\restriction_{[0,M]},\cos\restriction_{[0,M]})$ is decidable under complex Schanuel for every rational $M$.
+\end{theorem}
+
+\begin{proof}
+Each cited theorem states decidability assuming Schanuel's conjecture, under the conditions recorded in the table. The column ``form'' records which statement of the conjecture the authors give: in each case the complex conjecture for all $n$ or its real case, both implied by Theorem~\ref{thm:oai}. The column ``route'' records the uses the authors declare. No further number-theoretic hypothesis appears in any statement we read.
+\end{proof}
+
+{\small
+\begin{longtable}{@{}P{3.1cm}P{5.3cm}P{1.8cm}P{3.6cm}c@{}}
+\caption{Schanuel-conditional decision results, theorem by theorem. ``Complex'' means the paper states the complex conjecture; ``name only'' means it cites the conjecture without restating it. Unconditional companion results are noted for orientation and are not counted.}\label{tab:group}\\
+\toprule
+Source & Decision problem (as stated) & Form stated & Route declared & Tier\\
+\midrule
+\endfirsthead
+\toprule
+Source & Decision problem (as stated) & Form stated & Route declared & Tier\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+COW \cite[Thm.~7]{cow} & Bounded Continuous Skolem & complex (Conj.~4) & Prop.~5 only & I\\
+Majumdar--Salamati--Soudjani \cite[Thm.~1(2)]{mss} & existence of a stationary optimal policy for time-bounded reachability in CTMDPs; rational rates and time bound & complex (Conj.~7) & via \cite{cow}; ``avoids'' Macintyre--Wilkie & I\\
+Xu--Mei--Guan--Yu \cite[Thm.~19]{xu} & STL model checking of quantum CTMCs; algebraic data, rational finite time intervals & complex (Conj.~6) & Cor.~7 $=$ \cite[Prop.~5]{cow} & I\\
+Guan--Yu \cite[Thm.~2]{guan} & CLL model checking of CTMCs; rational rates, bounded rational time intervals & complex (Conj.~1) & real-root isolation of polynomial-exponential functions & I\\
+Jiang--Fu--Xu--Deng--Li \cite[Thm.~1]{jiang} & repeated reachability of quantum CTMCs in \emph{finite horizon} & name only & exponential-polynomial root isolation & I\\
+\midrule
+Daviaud et al.\ \cite[Thm.~17]{daviaud} & containment $[\![A]\!]\le[\![B]\!]$ of probabilistic automata, $A$ unambiguous, $B$ finitely ambiguous (the reverse orientation is unconditional, Prop.~12) & name only & \cite{mw96}, via integer programming with exponentiation (Thm.~19) & R\\
+Barthe et al.\ \cite[Thm.~12]{barthe} & Accuracy-at-all-inputs for DiPWhile$^+$ programs, when $\det(P_\epsilon)$ and $d$ are definable in $\mathrm{Th}_{+,\times}$, $d'$ in $\mathrm{Th}_{+}$, and $\eta$ parametrically in $\mathrm{Th}_{\exp}$ & real (fn.~3) & \cite{mw96} & R\\
+Barthe et al.\ \cite[Cor.~13]{barthe} & Accuracy-at-an-input, rational inputs, same four conditions (Thms.~14--16 and Cor.~17 give unconditional restricted cases) & real & \cite{mw96} & R\\
+Chistikov et al.\ \cite[Thm.~8.1]{bigo} & big-O problem for weighted automata, bounded languages $L_s,L_{s'}$ & complex (\S8.1) & \cite{mw96} & R\\
+Chistikov et al.\ \cite[Thm.~9.2]{bigo} & big-O problem for finitely ambiguous weighted automata (unambiguous case unconditional, Thm.~9.1) & complex (\S8.1) & \cite{mw96} (Lemma~9.5) & R\\
+Czerwi\'nski et al.\ \cite[Thm.~3.4]{czer} & zero isolation for Independent-CRA in dimension~3 over $\Q_{\ge0}(+,\cdot)$ & name only & $FO(+,\cdot,\exp,<)$ \cite{mw96} & R\\
+Dantam--Pouly \cite[Prop.~5.4]{dp} & LTI reachability, $U=[-1,1]^m$, $A$ with real eigenvalues & complex (\S4) & $\Re_{\exp}$ & R\\
+\midrule
+Majumdar--Salamati--Soudjani \cite[Thm.~1(1)]{mss} & time-bounded reachability for CTMDPs; rational rates and time bound & complex (Conj.~7) & $\exp,\sin,\cos$ on a bounded domain \cite{mac08,mac16} & T\\
+Dantam--Pouly \cite[Prop.~5.5]{dp} & LTI reachability in dimension $n=2$, $U=[-1,1]^m$ (Props.~5.3 and 5.6 are unconditional) & complex (\S4) & $\Re_{\exp,\sin}$ (their Thm.~4.8) & T\\
+Dantam--Pouly \cite[Prop.~5.7]{dp} & bounded-time LTI reachability, $U=[-1,1]^m$, algebraic time bound & complex (\S4) & $\Re_{\exp,\sin}$ (their Thm.~4.8) & T\\
+Blanchard--Hieronymi \cite[Thm.~B]{bh} & existential sentences of Presburger arithmetic with sine & complex (\S2) & two uses: Schanuel directly for correctness (Thm.~4.5), and $(\R,<,+,\sin)$ via restricted sine for termination & T\\
+\end{longtable}
+}
+
+\paragraph{Cross-check against the 2025 survey.} The survey of Karimov, Nieuwveld, Ouaknine, Vahanwala and Worrell \cite{survey} covers, in its \S\S5--6, Daviaud et al., Chistikov et al.\ (bounded languages), COW, Guan--Yu and Majumdar et al.; all appear in Table~\ref{tab:group}. It describes Blanchard--Hieronymi as using the conjecture for both correctness and termination, as recorded above. It also discusses items we have not tabulated because we have not read the primary sources: the MSO theory of $\langle\mathbb N;<,a_1^{\mathbb N},\dots,a_d^{\mathbb N}\rangle$ (Berthé et al.; decidable subject to decidability of $\mathrm{Th}(\R_{\exp})$, \cite[Thm.~4]{survey}); positive root isolation for poly-powers (Huang--Li--Xu--Li, J.\ Symbolic Comput.\ 2018); time-bounded termination of probabilistic programs with delays (Xu--Deng, Inform.\ and Comput.\ 2020); and zero tests for elementary constants (\S2), whose consequences are already claimed elsewhere.
+
+\begin{remark}[What is not included]
+\leavevmode
+\begin{itemize}
+\item \emph{$p$-adic results.} Bacik, Ouaknine, Purser and Worrell \cite{padic} assume the $p$-adic Schanuel conjecture, which family~382 also claims. Their decision procedure for $p$-adic zeros also follows from Mariaule's decidability of $(\mathbb{Z}_p,+,\cdot,E_p)$, for which an unconditional claim has appeared. Skolem Meets Schanuel \cite{bilu} also needs the exponential local--global principle.
+\item \emph{Already claimed elsewhere.} Richardson's zero test for exp-log constants (Zenodo 25165995); the real exponential field \cite[Cor.~1.4]{oais}; non-uniform mixing of quantum walks on cycles (arXiv 2612.33602).
+\item \emph{Not a census.} The table is a checked sample, not every Schanuel-conditional result in the literature.
+\end{itemize}
+\end{remark}
+
+\section{Prior art and priority}
+
+Searches on 22 December 2026, run between 22:50 and 23:10 GMT, found no statement of Theorems~\ref{thm:bounded}--\ref{thm:group} as consequences of the Schanuel proof:
+\begin{itemize}
+\item Hexagon (Skolem, Schanuel, continuous linear dynamical, bounded-time, exponential polynomial, positivity, Chonev, continuous-time Markov, reachability, restricted sine, Macintyre);
+\item Zenodo (Schanuel, Skolem, exponential polynomial, continuous linear dynamical, Chonev, Markov chain with Schanuel, Schanuel decidability);
+\item arXiv listings since 11 December, and OpenAlex;
+\item GitHub repositories mentioning Schanuel;
+\item the openai/math contents page and its issue tracker;
+\item the statement and further-statement trees of the Alp\"oge release.
+\end{itemize}
+The Alp\"oge release covers the discrete Skolem problem; nothing found covers continuous-time problems. The nearest item is Goel's decidability claim (Remark~\ref{rem:logic}), which contains Theorem~\ref{thm:bounded} implicitly but does not state it. The survey by Bacik et al.\ on Hexagon (2612.05911, 22 December) treats discrete recurrences and knowledge up to the end of November. We make no priority claim. Theorem~\ref{thm:bounded} is a one-line consequence that Chonev, Ouaknine and Worrell anticipated.
+
+\section*{Illustration}
+The file \texttt{cow\_illustration.py}, which uses only the Python standard library, runs the sampling step of \cite[\S2.1]{cow} and the Type-3 transformation of \cite[Thm.~7, case (iii)]{cow} on $e^t-3$ and $2+2\cos t$. It is an illustration only, in floating point, and is not evidence for anything above.
+
+{\raggedright
+\begin{thebibliography}{99}
+\bibitem{oais} OpenAI, \emph{Schanuel's conjecture}, openai/math release, family 382, edition of 11 December 2026 (PDF dated 9 December 2026), \texttt{preprints/Schanuels-conjecture-December-11-2026/paper.pdf}, added in commit \texttt{2c4c41bc28c6b9ea621a8ca587988cfff55c269c}, unchanged at \texttt{25d68c071b4859f800ddbe07a3d51f37830104d2}. Unrefereed.
+\bibitem{cow} V.~Chonev, J.~Ouaknine, J.~Worrell, On the Skolem problem for continuous linear dynamical systems, ICALP 2016, LIPIcs 55, 100:1--100:13; arXiv:1506.00695v3. doi:\href{https://doi.org/10.4230/LIPIcs.ICALP.2016.100}{10.4230/LIPIcs.ICALP.2016.100}.
+\bibitem{bell} P.~C.~Bell, J.-C.~Delvenne, R.~M.~Jungers, V.~D.~Blondel, The continuous Skolem--Pisot problem, Theoret.\ Comput.\ Sci.\ 411 (2010) 3625--3634. Theorem numbers refer to the journal version. doi:\href{https://doi.org/10.1016/j.tcs.2010.06.005}{10.1016/j.tcs.2010.06.005}.
+\bibitem{lenstra} A.~K.~Lenstra, Factoring multivariate polynomials over algebraic number fields, SIAM J.\ Comput.\ 16 (1987) 591--598. doi:\href{https://doi.org/10.1137/0216040}{10.1137/0216040}.
+\bibitem{mw96} A.~Macintyre, A.~J.~Wilkie, On the decidability of the real exponential field, in: Kreiseliana, A K Peters, 1996, 441--467.
+\bibitem{mac08} A.~Macintyre, Model theory of exponentials on Lie algebras, Math.\ Structures Comput.\ Sci.\ 18 (2008) 189--204. doi:\href{https://doi.org/10.1017/S0960129508006622}{10.1017/S0960129508006622}.
+\bibitem{mac16} A.~Macintyre, Turing meets Schanuel, Ann.\ Pure Appl.\ Logic 167 (2016) 901--938. doi:\href{https://doi.org/10.1016/j.apal.2015.10.003}{10.1016/j.apal.2015.10.003}.
+\bibitem{survey} T.~Karimov, J.~Nieuwveld, J.~Ouaknine, M.~Vahanwala, J.~Worrell, Algorithmic applications of Schanuel's conjecture, in: Principles of Formal Quantitative Analysis (Festschrift for C.~Baier), LNCS, Springer, 2025, doi:\href{https://doi.org/10.1007/978-3-031-97439-7_5}{10.1007/978-3-031-97439-7\_5}.
+\bibitem{goel} D.~Goel, The real exponential field expanded by semialgebraic integrals and restricted periods is decidable, Zenodo, doi:\href{https://doi.org/10.5281/zenodo.25450865}{10.5281/zenodo.25450865} (v3, 20 December 2026; v1 13 December 2026, Hexagon 2612.01788). Unrefereed.
+\bibitem{mss} R.~Majumdar, M.~Salamati, S.~Soudjani, On decidability of time-bounded reachability in CTMDPs, ICALP 2020, LIPIcs 168, 133:1--133:19; arXiv:2006.05498. doi:\href{https://doi.org/10.4230/LIPIcs.ICALP.2020.133}{10.4230/LIPIcs.ICALP.2020.133}.
+\bibitem{xu} M.~Xu, J.~Mei, J.~Guan, N.~Yu, Model checking quantum continuous-time Markov chains, CONCUR 2021, LIPIcs 203, 13:1--13:17; arXiv:2105.00382. doi:\href{https://doi.org/10.4230/LIPIcs.CONCUR.2021.13}{10.4230/LIPIcs.CONCUR.2021.13}.
+\bibitem{guan} J.~Guan, N.~Yu, A probabilistic logic for verifying continuous-time Markov chains, TACAS 2022, LNCS 13244, 3--21; arXiv:2004.08059. doi:\href{https://doi.org/10.1007/978-3-030-99527-0_1}{10.1007/978-3-030-99527-0\_1}.
+\bibitem{jiang} H.~Jiang, J.~Fu, M.~Xu, Y.~Deng, Z.-B.~Li, A sample-driven solving procedure for the repeated reachability of quantum CTMCs, HSCC 2024; arXiv:2310.11882. doi:\href{https://doi.org/10.1145/3641513.3650126}{10.1145/3641513.3650126}.
+\bibitem{daviaud} L.~Daviaud, M.~Jurdzi\'nski, R.~Lazi\'c, F.~Mazowiecki, G.~A.~P\'erez, J.~Worrell, When are emptiness and containment decidable for probabilistic automata?, J.\ Comput.\ System Sci.\ 2021 (ICALP 2018); arXiv:1804.09077v4. Theorem numbers refer to arXiv v4. doi:\href{https://doi.org/10.1016/j.jcss.2021.01.006}{10.1016/j.jcss.2021.01.006}.
+\bibitem{barthe} G.~Barthe, R.~Chadha, P.~Krogmeier, A.~P.~Sistla, M.~Viswanathan, Deciding accuracy of differential privacy schemes, Proc.\ ACM Program.\ Lang.\ 5 (POPL) (2021), Article 8; arXiv:2011.06404. doi:\href{https://doi.org/10.1145/3434289}{10.1145/3434289}.
+\bibitem{bigo} D.~Chistikov, S.~Kiefer, A.~S.~Murawski, D.~Purser, The big-O problem, Log.\ Methods Comput.\ Sci.\ 18(1) (2022), 40:1--40:50; arXiv:2007.07694. doi:\href{https://doi.org/10.46298/lmcs-18(1:40)2022}{10.46298/lmcs-18(1:40)2022}.
+\bibitem{czer} W.~Czerwi\'nski, E.~Lefaucheux, F.~Mazowiecki, D.~Purser, M.~A.~Whiteland, The boundedness and zero isolation problems for weighted automata over nonnegative rationals, LICS 2022; arXiv:2205.13516. doi:\href{https://doi.org/10.1145/3531130.3533336}{10.1145/3531130.3533336}.
+\bibitem{dp} M.~Dantam, A.~Pouly, On the decidability of reachability in continuous time linear time-invariant systems, HSCC 2021; arXiv:2006.09132. doi:\href{https://doi.org/10.1145/3447928.3456705}{10.1145/3447928.3456705}.
+\bibitem{bh} E.~Blanchard, P.~Hieronymi, Decidability bounds for Presburger arithmetic extended by sine, Ann.\ Pure Appl.\ Logic 175 (2024) 103487; arXiv:2204.00099. doi:\href{https://doi.org/10.1016/j.apal.2024.103487}{10.1016/j.apal.2024.103487}.
+\bibitem{padic} P.~Bacik, J.~Ouaknine, D.~Purser, J.~Worrell, On the $p$-adic Skolem problem, STACS 2026; arXiv:2504.14413. doi:\href{https://doi.org/10.48550/arXiv.2504.14413}{10.48550/arXiv.2504.14413}.
+\bibitem{bilu} Y.~Bilu, F.~Luca, J.~Nieuwveld, J.~Ouaknine, D.~Purser, J.~Worrell, Skolem meets Schanuel, MFCS 2022; arXiv:2204.13417. doi:\href{https://doi.org/10.4230/LIPIcs.MFCS.2022.20}{10.4230/LIPIcs.MFCS.2022.20}.
+\end{thebibliography}
+}
+\end{document}

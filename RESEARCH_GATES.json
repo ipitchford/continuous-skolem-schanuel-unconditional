@@ -1,0 +1,206 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 23 December 2026 for 0.1.0-candidate from the note and the prior-art sweep of 22 December 2026. It records scrutiny performed, not historical priority; a negative search is not proof of novelty.",
+ "contributionMap": [
+  {
+   "claim": "Theorem 2: if Theorem 1.1 of the OpenAI release (claimed, unrefereed proof of Schanuel's conjecture) holds, the Bounded Continuous Skolem Problem is decidable",
+   "unit": "statement",
+   "paperLocation": "Section 2, Theorem 2 and proof",
+   "searches": [
+    {
+     "date": "2026-12-22",
+     "corpus": "prior-art sweep of 22 December 2026 (about 22:50-23:10 GMT): Hexagon, Zenodo, arXiv API and listings since 11 December 2026, OpenAlex, GitHub repository search, openai/math CONTENTS.md (commit 25d68c0) and issue tracker, statement trees of the Alpoge-Anonymous-Claude release",
+     "query": "Skolem; Schanuel; continuous linear dynamical; bounded-time; exponential polynomial; positivity; Chonev; Schanuel decidability"
+    },
+    {
+     "date": "2026-12-23",
+     "corpus": "Evidence Press catalogue (feed.json, 440 releases), 23 December 2026",
+     "query": "Skolem; Schanuel; exponential polynomial; decidability"
+    }
+   ],
+   "closestPriorWork": "Chonev-Ouaknine-Worrell, ICALP 2016, Theorem 7 (subject to Schanuel's conjecture); Goel, Zenodo 10.5281/zenodo.25450865 (unrefereed; Theorem 1.7(1) contains Theorem 2 implicitly without stating it)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "proved by the cited authors subject to Schanuel's conjecture; the deduction from the December 2026 claimed proof was not stated in any source found in the dated sweep (a negative search of limited scope is not proof of novelty); no priority claim; Goel's claim contains it implicitly"
+  },
+  {
+   "claim": "Theorem 5: under the same hypothesis, the Continuous Skolem Problem on [c, infinity), c in Q>=0, is decidable for frequency span of dimension at most one, or two with simple characteristic roots",
+   "unit": "statement",
+   "paperLocation": "Section 2, Theorem 5 and proof",
+   "searches": [
+    {
+     "date": "2026-12-22",
+     "corpus": "prior-art sweep of 22 December 2026 (about 22:50-23:10 GMT): Hexagon, Zenodo, arXiv API and listings since 11 December 2026, OpenAlex, GitHub repository search, openai/math CONTENTS.md (commit 25d68c0) and issue tracker, statement trees of the Alpoge-Anonymous-Claude release",
+     "query": "continuous Skolem unbounded; Skolem AND continuous; continuous linear dynamical"
+    }
+   ],
+   "closestPriorWork": "Chonev-Ouaknine-Worrell, ICALP 2016, Theorems 10 and 17 (unconditional reductions to the bounded problem)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "proved by the cited authors subject to Schanuel's conjecture; the deduction from the December 2026 claimed proof was not stated in any source found in the dated sweep (a negative search of limited scope is not proof of novelty); no priority claim"
+  },
+  {
+   "claim": "Theorem 6 and Table 1: Tier I and Tier R Schanuel-conditional verification results become decidable under the claimed theorem; Tier T results need the restricted-trigonometric decidability in addition",
+   "unit": "identification",
+   "paperLocation": "Section 3, Theorem 6, Table 1 and the survey cross-check",
+   "searches": [
+    {
+     "date": "2026-12-22",
+     "corpus": "prior-art sweep of 22 December 2026 (about 22:50-23:10 GMT): Hexagon, Zenodo, arXiv API and listings since 11 December 2026, OpenAlex, GitHub repository search, openai/math CONTENTS.md (commit 25d68c0) and issue tracker, statement trees of the Alpoge-Anonymous-Claude release",
+     "query": "continuous-time Markov Schanuel; reachability Schanuel; Schanuel model checking; restricted sine; Macintyre"
+    }
+   ],
+   "closestPriorWork": "Karimov-Nieuwveld-Ouaknine-Vahanwala-Worrell 2025 survey, doi:10.1007/978-3-031-97439-7_5 (catalogues the conditional results, before the claimed proof); the cited original papers",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the individual results and their conditional form are the cited authors'; the tiered, theorem-level bookkeeping against the claimed proof was not found in the dated sweep; no priority claim"
+  },
+  {
+   "claim": "Remark 3: two repairs to the proof of COW Theorem 7 (written dimension argument for Proposition 5; endpoint and algebraic-zero repair)",
+   "unit": "proof",
+   "paperLocation": "Section 2, Remark 3",
+   "searches": [
+    {
+     "date": "2026-12-22",
+     "corpus": "prior-art sweep of 22 December 2026 (about 22:50-23:10 GMT): Hexagon, Zenodo, arXiv API and listings since 11 December 2026, OpenAlex, GitHub repository search, openai/math CONTENTS.md (commit 25d68c0) and issue tracker, statement trees of the Alpoge-Anonymous-Claude release",
+     "query": "Chonev Ouaknine Worrell Proposition 5; continuous Skolem algebraic zeros"
+    }
+   ],
+   "closestPriorWork": "Bell-Delvenne-Jungers-Blondel 2010, Theorem 9 (the exception for common positive real roots); the 2025 survey",
+   "verdict": "partially-known-cited",
+   "verdictNote": "small repairs of a published proof; the exception was already stated by Bell et al."
+  },
+  {
+   "claim": "Method: discharge a published Schanuel-conditional hypothesis by checking, hypothesis by hypothesis, that the exact instance used (COW Proposition 5) is covered by the claimed theorem's statement",
+   "unit": "method",
+   "paperLocation": "Sections 1-3",
+   "searches": [
+    {
+     "date": "2026-12-22",
+     "corpus": "prior-art sweep of 22 December 2026 (about 22:50-23:10 GMT): Hexagon, Zenodo, arXiv API and listings since 11 December 2026, OpenAlex, GitHub repository search, openai/math CONTENTS.md (commit 25d68c0) and issue tracker, statement trees of the Alpoge-Anonymous-Claude release",
+     "query": "Schanuel consequences; Schanuel corollaries decidability"
+    }
+   ],
+   "closestPriorWork": "the OpenAI release's own corollary list (Corollary 1.4, real exponential field, via Berarducci-Gallinaro); Goel's claim; other public corollary notes on the claimed proof",
+   "verdict": "known-cited",
+   "verdictNote": "standard bookkeeping method; no new idea is claimed"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "V. Chonev, J. Ouaknine, J. Worrell, On the Skolem problem for continuous linear dynamical systems, ICALP 2016; arXiv:1506.00695v3",
+   "usedFor": "Theorems 7, 10, 14, 17, Proposition 5, Section 2.1; the hypotheses of Theorems 2 and 5",
+   "readWhat": "in full, including appendices",
+   "evidenceLocator": "https://doi.org/10.4230/LIPIcs.ICALP.2016.100",
+   "date": "2026-12-22"
+  },
+  {
+   "citation": "OpenAI, Schanuel's conjecture, openai/math release, family 382, edition of 11 December 2026",
+   "usedFor": "Theorem 1.1 (the input), its corollary list, the Lean scope page and comparator statement",
+   "readWhat": "statement, introduction and all stated corollaries; Lean scope page; comparator statement (ends in sorry); proof not checked",
+   "evidenceLocator": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+   "date": "2026-12-22"
+  },
+  {
+   "citation": "P. C. Bell, J.-C. Delvenne, R. M. Jungers, V. D. Blondel, The continuous Skolem-Pisot problem, Theoret. Comput. Sci. 411 (2010)",
+   "usedFor": "Theorems 7 and 9 (equivalent input form; exception for algebraic zeros)",
+   "readWhat": "the theorems cited and their statements",
+   "evidenceLocator": "https://doi.org/10.1016/j.tcs.2010.06.005",
+   "date": "2026-12-22"
+  },
+  {
+   "citation": "T. Karimov, J. Nieuwveld, J. Ouaknine, M. Vahanwala, J. Worrell, Algorithmic applications of Schanuel's conjecture (2025)",
+   "usedFor": "cross-check of Table 1; status of the restricted-trigonometric result",
+   "readWhat": "Sections 2, 3.2, 5 and 6",
+   "evidenceLocator": "https://doi.org/10.1007/978-3-031-97439-7_5",
+   "date": "2026-12-22"
+  },
+  {
+   "citation": "D. Goel, The real exponential field expanded by semialgebraic integrals and restricted periods is decidable (Zenodo, v3, 20 December 2026)",
+   "usedFor": "nearest prior claim (Theorem 1.7(1))",
+   "readWhat": "statement of Theorem 1.7, Figure 1 and the list of Section 2",
+   "evidenceLocator": "https://doi.org/10.5281/zenodo.25450865",
+   "date": "2026-12-22"
+  },
+  {
+   "citation": "The papers of Table 1 (Majumdar-Salamati-Soudjani; Xu-Mei-Guan-Yu; Guan-Yu; Jiang-Fu-Xu-Deng-Li; Daviaud et al.; Barthe et al.; Chistikov et al.; Czerwinski et al.; Dantam-Pouly; Blanchard-Hieronymi)",
+   "usedFor": "the theorem statements, the form of the conjecture stated and the route declared",
+   "readWhat": "abstract, cited theorem statements and every passage mentioning Schanuel's conjecture; proofs not read",
+   "evidenceLocator": "arXiv versions listed in the note's bibliography",
+   "date": "2026-12-22"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Every theorem is conditional on the unrefereed claimed proof of Schanuel's conjecture in the OpenAI release, which was not checked here",
+   "closingQuestion": "Is the claimed proof correct?",
+   "triedOrSearched": "statement, corollaries and Lean comparator statement read; the comparator file ends in sorry; third-party build reports not verified",
+   "estimatedCost": "specialist refereeing of a long transcendence proof, or a full Lean build and audit",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "external development; outside this note",
+   "whyNotClosedNow": "Section 1"
+  },
+  {
+   "limitation": "Tier T results need the decidability of the real exponential field with restricted sine and cosine, which is unpublished (Macintyre-Wilkie) or claimed in unrefereed work (Goel)",
+   "closingQuestion": "Is there a published proof of that decidability?",
+   "triedOrSearched": "the 2025 survey states it is unpublished; Goel's unrefereed claim read at statement level",
+   "estimatedCost": "a published proof by others",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "needs an external result",
+   "whyNotClosedNow": "Section 3, Tier T"
+  },
+  {
+   "limitation": "Proofs of the tabulated papers were not read",
+   "closingQuestion": "Do Guan-Yu and Jiang et al. use the conjecture directly rather than through restricted trigonometry?",
+   "triedOrSearched": "theorem statements and every Schanuel passage read",
+   "estimatedCost": "several hours of reading per paper",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "the table records the routes the authors declare; Theorem 6 is stated at that level",
+   "whyNotClosedNow": "Section 1 and Section 3"
+  },
+  {
+   "limitation": "Macintyre 2016 and the journal version of COW were not read",
+   "closingQuestion": "Do they contain further conditional statements or change the Tier T dependency?",
+   "triedOrSearched": "the 2025 survey and COW's own account used instead",
+   "estimatedCost": "library access and a day of reading",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "not needed for any stated theorem",
+   "whyNotClosedNow": "Section 1"
+  },
+  {
+   "limitation": "The general unbounded Continuous Skolem Problem is not claimed",
+   "closingQuestion": "Does the claimed theorem decide it?",
+   "triedOrSearched": "COW Theorem 14: deciding it computes Diophantine-approximation types of real algebraic numbers, which Schanuel's conjecture does not address",
+   "estimatedCost": "open research problem",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "open problem",
+   "whyNotClosedNow": "Section 2, after Theorem 5"
+  },
+  {
+   "limitation": "Not peer reviewed; not formalised; checks are internal and AI-assisted",
+   "closingQuestion": "Can a specialist confirm the bookkeeping and the repairs?",
+   "triedOrSearched": "adversarial review by a separate AI model; all listed fixes applied",
+   "estimatedCost": "external refereeing",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "needs external effort",
+   "whyNotClosedNow": "outside this release"
+  }
+ ],
+ "extensionScout": {
+  "by": "research coordinator, with AI-assisted review",
+  "date": "2026-12-22",
+  "proposals": [
+   "extend from the bounded problem to unbounded cases",
+   "tabulate other Schanuel-conditional decision results",
+   "look for a more significant unclaimed consequence (discrete or p-adic Skolem)"
+  ],
+  "actions": [
+   "Theorem 5 covers the two unbounded cases COW reduce unconditionally",
+   "Theorem 6 and Table 1 tabulate sixteen theorem-level results in three tiers, cross-checked against the 2025 survey",
+   "discrete Skolem is in the Alpoge-Anonymous-Claude release and the p-adic results are covered elsewhere (Remark 7); not pursued"
+  ]
+ }
+}

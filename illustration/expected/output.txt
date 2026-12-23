@@ -1,0 +1,4 @@
+Example 1, e^t - 3 on [0, 2]: zero found = True
+Example 2, 2 + 2cos t on [3, 3.5] (contains pi): zero found = True
+Example 2, 2 + 2cos t on [3.2, 3.5] (no zero):    zero found = False
+Illustration only: floating point, not a certified decision.

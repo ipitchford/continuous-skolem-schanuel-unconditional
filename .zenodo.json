@@ -1,0 +1,140 @@
+{
+ "title": "The bounded continuous Skolem problem and other Schanuel-conditional decision problems, conditional on the December 2026 unrefereed claimed proof of Schanuel's conjecture",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> The bounded continuous Skolem problem and other Schanuel-conditional decision problems, conditional on the December 2026 unrefereed claimed proof of Schanuel&#x27;s conjecture: The bounded continuous Skolem problem, conditional on the claimed proof of Schanuel&#x27;s conjecture.</p><p><strong>Context.</strong> Chonev, Ouaknine and Worrell (ICALP 2016) proved that the Bounded Continuous Skolem Problem is decidable if Schanuel&#x27;s conjecture holds. The problem asks whether a solution of a linear differential equation with real algebraic coefficients and initial values has a zero in a given bounded interval with rational endpoints. On 11 December 2026 the OpenAI mathematics release (openai/math, family 382) posted a claimed proof of Schanuel&#x27;s conjecture over the complex numbers for every number of arguments. That proof has not been refereed and was not checked here; the Lean file consulted for its statement ends in sorry and is not a proof artifact.</p><p><strong>Results.</strong> (1) Theorem 2: if the claimed theorem (Theorem 1.1 of the OpenAI release) is correct, the Bounded Continuous Skolem Problem is decidable. Schanuel&#x27;s conjecture enters the Chonev-Ouaknine-Worrell procedure only through their Proposition 5, on a tuple whose rational rank is checked here; Remark 3 supplies the dimension argument of that proposition and repairs the treatment of algebraic zeros and endpoints. (2) Theorem 5: under the same hypothesis, the problem on [c, infinity) with c rational is decidable when the frequencies span a rational space of dimension at most one, or of dimension two with simple characteristic roots. (3) Theorem 6 and Table 1: published decidability results in probabilistic and quantitative verification that were stated subject to Schanuel&#x27;s conjecture, theorem by theorem, in three tiers: used directly (Tier I) or through the Macintyre-Wilkie theorem for the real exponential field (Tier R), both discharged by the claimed theorem; or through decidability of the real exponential field with restricted sine and cosine (Tier T), which needs an additional unpublished input.</p><p><strong>Related work.</strong> Goel (Zenodo 10.5281/zenodo.25450865, unrefereed) independently claims decidability of a larger expansion of the real exponential field with restricted sine and cosine, which contains Theorem 2 implicitly without stating it. A dated prior-art sweep of 22 December 2026 found no statement of these consequences. No priority is claimed: Chonev, Ouaknine and Worrell anticipated Theorem 2, and nothing here is new mathematics beyond the bookkeeping and two small repairs.</p><p><strong>Scope.</strong> Every theorem is conditional on Theorem 1.1 of the OpenAI release (github.com/openai/math, preprints/Schanuels-conjecture-December-11-2026/paper.pdf, unchanged at commit 25d68c071b4859f800ddbe07a3d51f37830104d2). Its proof and any Lean development were not checked. For the tabulated papers only the theorem statements and every passage on Schanuel&#x27;s conjecture were read, not their proofs. The general unbounded Continuous Skolem Problem is not claimed; the table is a checked sample, not a census.</p><p><strong>Assurance.</strong> Written with AI assistance and checked internally, including an adversarial review by a separate AI model (correct with fixable gaps; all fixes applied). Not peer reviewed; not formalised; the floating-point illustration is not evidence.</p><p><strong>Author and licences.</strong> Author: Anonymous. Text and data: CC0-1.0. Original code: MIT. Fonts embedded in the PDF and cited works keep their own terms.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-23",
+ "keywords": [
+  "continuous Skolem problem",
+  "Schanuel's conjecture",
+  "exponential polynomials",
+  "decidability",
+  "linear differential equations",
+  "continuous-time Markov chains",
+  "real exponential field",
+  "probabilistic verification",
+  "conditional results"
+ ],
+ "notes": "Text and data CC0-1.0; original code MIT (see LICENSE). External sources keep their own terms.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/continuous-skolem-schanuel-unconditional/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/continuous-skolem-schanuel-unconditional/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.4230/LIPIcs.ICALP.2016.100",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.tcs.2010.06.005",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1137/0216040",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1017/S0960129508006622",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.apal.2015.10.003",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/978-3-031-97439-7_5",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.5281/zenodo.25450865",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.4230/LIPIcs.ICALP.2020.133",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.4230/LIPIcs.CONCUR.2021.13",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/978-3-030-99527-0_1",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1145/3641513.3650126",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.jcss.2021.01.006",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1145/3434289",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.46298/lmcs-18(1:40)2022",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1145/3531130.3533336",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1145/3447928.3456705",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.apal.2024.103487",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.48550/arXiv.2504.14413",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.4230/LIPIcs.MFCS.2022.20",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+   "relation": "requires",
+   "scheme": "url"
+  }
+ ],
+ "doi": "10.5281/zenodo.25548129"
+}

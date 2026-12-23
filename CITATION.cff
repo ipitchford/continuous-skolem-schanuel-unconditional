@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "The bounded continuous Skolem problem and other Schanuel-conditional decision problems, conditional on the December 2026 unrefereed claimed proof of Schanuel's conjecture"
+abstract: "Unrefereed research candidate. Chonev, Ouaknine and Worrell (ICALP 2016) proved that the Bounded Continuous Skolem Problem is decidable if Schanuel's conjecture holds. The problem asks whether a solution of a linear differential equation with real algebraic coefficients and initial values has a zero in a given bounded interval with rational endpoints. On 11 December 2026 the OpenAI mathematics release (openai/math, family 382) posted a claimed proof of Schanuel's conjecture over the complex numbers for every number of arguments. That proof has not been refereed and was not checked here; the Lean file consulted for its statement ends in sorry and is not a proof artifact. Theorem 2: if the claimed theorem (Theorem 1.1 of the OpenAI release) is correct, the Bounded Continuous Skolem Problem is decidable. Schanuel's conjecture enters the Chonev-Ouaknine-Worrell procedure only through their Proposition 5, on a tuple whose rational rank is checked here; Remark 3 supplies the dimension argument of that proposition and repairs the treatment of algebraic zeros and endpoints. Theorem 5: under the same hypothesis, the problem on [c, infinity) with c rational is decidable when the frequencies span a rational space of dimension at most one, or of dimension two with simple characteristic roots. Theorem 6 and Table 1: published decidability results in probabilistic and quantitative verification that were stated subject to Schanuel's conjecture, theorem by theorem, in three tiers: used directly (Tier I) or through the Macintyre-Wilkie theorem for the real exponential field (Tier R), both discharged by the claimed theorem; or through decidability of the real exponential field with restricted sine and cosine (Tier T), which needs an additional unpublished input. Every theorem is conditional on Theorem 1.1 of the OpenAI release (github.com/openai/math, preprints/Schanuels-conjecture-December-11-2026/paper.pdf, unchanged at commit 25d68c071b4859f800ddbe07a3d51f37830104d2). Its proof and any Lean development were not checked. For the tabulated papers only the theorem statements and every passage on Schanuel's conjecture were read, not their proofs. The general unbounded Continuous Skolem Problem is not claimed; the table is a checked sample, not a census. Written with AI assistance and checked internally, including an adversarial review by a separate AI model (correct with fixable gaps; all fixes applied). Not peer reviewed; not formalised; the floating-point illustration is not evidence."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-23"
+doi: "10.5281/zenodo.25548129"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25548129"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.25548127"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/continuous-skolem-schanuel-unconditional"
+url: "https://evidencepress.org/releases/continuous-skolem-schanuel-unconditional/"
+license:
+  - CC0-1.0
+  - MIT
+keywords:
+  - "continuous Skolem problem"
+  - "Schanuel's conjecture"
+  - "exponential polynomials"
+  - "decidability"
+  - "linear differential equations"
+  - "continuous-time Markov chains"
+  - "real exponential field"
+  - "probabilistic verification"
+  - "conditional results"
+preferred-citation:
+  type: article
+  title: "The bounded continuous Skolem problem and other Schanuel-conditional decision problems, conditional on the December 2026 unrefereed claimed proof of Schanuel's conjecture"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.25548129"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"
